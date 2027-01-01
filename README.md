@@ -1,2 +1,2 @@
-# trisha-weds-sukanth
+#premium-wedding-website-template
 wedding invitation
