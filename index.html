@@ -9,7 +9,69 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+/* RSVP SELECTABLE BUTTONS */
 
+.choice-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.choice-option {
+  flex: 1;
+  min-width: 150px;
+  cursor: pointer;
+  position: relative;
+}
+
+.choice-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-option span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 15px;
+
+  background: var(--cream);
+  color: var(--red);
+
+  border: 1px solid var(--bronze);
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.choice-option input:checked + span {
+  background: var(--dark-soft);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(33, 29, 27, 0.15);
+}
+
+.choice-option input:focus-visible + span {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+  .choice-buttons {
+    flex-direction: column;
+  }
+
+  .choice-option {
+    width: 100%;
+  }
+}
   <style>
     :root {
       --dark: #211d1b;
@@ -298,14 +360,26 @@
     }
 
     .couple-photo {
-      max-width: 650px;
-      width: 100%;
-      height: 520px;
-      object-fit: cover;
-      object-position: center 35%;
-      border: 10px solid var(--ivory);
-      box-shadow: 0 15px 45px rgba(45, 30, 20, 0.13);
-    }
+  max-width: 650px;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 10px solid var(--ivory);
+  box-shadow: 0 15px 45px rgba(45, 30, 20, 0.13);
+
+  animation: couplePhotoMotion 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes couplePhotoMotion {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
 
     .couple-caption {
       margin-top: 30px;
@@ -616,26 +690,70 @@
           placeholder="Enter your phone number" required
           style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
       </div>
+  <label>You Are With</label>
 
-      <div style="margin-bottom:20px;">
-        <label for="guestTeam">You Are With</label>
-        <select id="guestTeam" name="team" required
-          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
-          <option value="">Select your side</option>
-          <option value="Team Bride">Team Bride</option>
-          <option value="Team Groom">Team Groom</option>
-        </select>
-      </div>
+  <div class="choice-buttons">
 
-      <div style="margin-bottom:20px;">
-        <label for="foodPreference">Food Preference</label>
-        <select id="foodPreference" name="foodPreference" required
-          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
-          <option value="">Select food preference</option>
-          <option value="Vegetarian">Vegetarian</option>
-          <option value="Non-Vegetarian">Non-Vegetarian</option>
-        </select>
-      </div>
+    <label class="choice-option">
+      <input
+        type="radio"
+        id="teamBride"
+        name="team"
+        value="Team Bride"
+        required
+      >
+      <span>♥ TEAM BRIDE</span>
+    </label>
+
+    <label class="choice-option">
+      <input
+        type="radio"
+        id="teamGroom"
+        name="team"
+        value="Team Groom"
+        required
+      >
+      <span>♥ TEAM GROOM</span>
+    </label>
+
+  </div>
+</div>
+
+     <div class="rsvp-field">
+  <label>Food Preference</label>
+
+  <div class="choice-buttons food-buttons">
+
+    <label class="choice-option">
+      <input
+        type="radio"
+        name="foodPreference"
+        value="Vegetarian"
+        required
+      >
+      <span>VEGETARIAN</span>
+    </label>
+
+    <label class="choice-option">
+      <input
+        type="radio"
+        name="foodPreference"
+        value="Non-Vegetarian"
+      >
+      <span>NON-VEGETARIAN</span>
+    </label>
+
+    <label class="choice-option">
+      <input
+        type="radio"
+        name="foodPreference"
+        value="Vegan"
+      >
+      <span>VEGAN 🌱</span>
+    </label>
+
+  </div>
+</div>
 
       <div style="margin-bottom:25px;">
         <label for="additionalGuests">Additional Guests</label>
@@ -726,12 +844,19 @@
     message.textContent = "";
 
     const formData = {
-      name: document.getElementById("guestName").value,
-      phone: document.getElementById("guestPhone").value,
-      team: document.getElementById("guestTeam").value,
-      foodPreference: document.getElementById("foodPreference").value,
-      additionalGuests: document.getElementById("additionalGuests").value
-    };
+  name: document.getElementById("guestName").value,
+  phone: document.getElementById("guestPhone").value,
+
+  team: document.querySelector(
+    'input[name="team"]:checked'
+  ).value,
+
+  foodPreference: document.querySelector(
+    'input[name="foodPreference"]:checked'
+  ).value,
+
+  additionalGuests: document.getElementById("additionalGuests").value
+};
 
     try {
        fetch(
