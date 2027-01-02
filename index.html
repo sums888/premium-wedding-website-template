@@ -9,69 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-/* RSVP SELECTABLE BUTTONS */
 
-.choice-buttons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-.choice-option {
-  flex: 1;
-  min-width: 150px;
-  cursor: pointer;
-  position: relative;
-}
-
-.choice-option input {
-  position: absolute;
-  opacity: 0;
-}
-
-.choice-option span {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 52px;
-  padding: 12px 15px;
-
-  background: var(--cream);
-  color: var(--red);
-
-  border: 1px solid var(--bronze);
-  border-radius: 5px;
-
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-
-  transition: 0.3s ease;
-  text-align: center;
-}
-
-.choice-option input:checked + span {
-  background: var(--dark-soft);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  box-shadow: 0 4px 12px rgba(33, 29, 27, 0.15);
-}
-
-.choice-option input:focus-visible + span {
-  outline: 2px solid var(--bronze);
-  outline-offset: 3px;
-}
-
-@media (max-width: 500px) {
-  .choice-buttons {
-    flex-direction: column;
-  }
-
-  .choice-option {
-    width: 100%;
-  }
-}
   <style>
     :root {
       --dark: #211d1b;
@@ -512,6 +450,141 @@
       .nav-links a { font-size: 8px; }
       .brand { font-size: 18px; }
     }
+    /* RSVP BUTTONS */
+
+.choice-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.choice-option {
+  flex: 1;
+  min-width: 150px;
+  cursor: pointer;
+  position: relative;
+}
+
+.choice-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-option span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 15px;
+  background: var(--cream);
+  color: var(--red);
+  border: 1px solid var(--bronze);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.choice-option input:checked + span {
+  background: var(--dark-soft);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(33, 29, 27, 0.15);
+}
+
+.choice-option input:focus-visible + span {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+/* THANK YOU SLIDE */
+
+.thank-you-slide {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 25px;
+  background: var(--dark);
+  color: var(--ivory);
+}
+
+.thank-you-content {
+  max-width: 750px;
+  animation: thankYouReveal 1.5s ease both;
+}
+
+.thank-you-heart {
+  display: block;
+  font-size: 40px;
+  color: var(--bronze);
+  margin-bottom: 20px;
+}
+
+.thank-you-slide h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(65px, 10vw, 105px);
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.thank-you-slide p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.7;
+  color: var(--sand);
+}
+
+.thank-you-slide h2 {
+  margin-top: 35px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.thank-you-slide h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 500;
+  color: var(--ivory);
+  margin-top: 10px;
+}
+
+.thank-you-decoration {
+  display: block;
+  margin-top: 35px;
+  color: var(--bronze);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+@keyframes thankYouReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+  .choice-buttons {
+    flex-direction: column;
+  }
+
+  .choice-option {
+    width: 100%;
+  }
+}
   </style>
 </head>
 
@@ -665,112 +738,163 @@
   </section>
 
   <!-- CUSTOM RSVP SECTION -->
-  <section class="section rsvp-section" id="rsvp">
-    <div class="section-heading">
-      <p class="kicker">We hope to see you there</p>
-      <h2>Kindly RSVP</h2>
+
+<section class="section rsvp-section" id="rsvp">
+
+  <div class="section-heading">
+    <p class="kicker">We hope to see you there</p>
+    <h2>Kindly RSVP</h2>
+  </div>
+
+  <p class="rsvp-intro">
+    Your presence would mean the world to us.
+    Please let us know if you can join our celebration.
+  </p>
+
+  <form id="rsvpForm" style="max-width:550px;margin:auto;">
+
+    <!-- NAME -->
+
+    <div style="margin-bottom:20px;">
+      <label for="guestName">Your Name</label>
+
+      <input
+        id="guestName"
+        name="name"
+        type="text"
+        placeholder="Enter your full name"
+        required
+        style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;"
+      >
     </div>
 
-    <p class="rsvp-intro">
-      Your presence would mean the world to us.
-      Please let us know if you can join our celebration.
-    </p>
+    <!-- PHONE -->
 
-    <form id="rsvpForm" style="max-width:550px;margin:auto;">
-      <div style="margin-bottom:20px;">
-        <label for="guestName">Your Name</label>
-        <input id="guestName" name="name" type="text"
-          placeholder="Enter your full name" required
-          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+    <div style="margin-bottom:20px;">
+      <label for="guestPhone">Phone Number</label>
+
+      <input
+        id="guestPhone"
+        name="phone"
+        type="tel"
+        placeholder="Enter your phone number"
+        required
+        style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;"
+      >
+    </div>
+
+    <!-- TEAM BUTTONS -->
+
+    <div style="margin-bottom:20px;">
+
+      <label>You Are With</label>
+
+      <div class="choice-buttons">
+
+        <label class="choice-option">
+          <input
+            type="radio"
+            name="team"
+            value="Team Bride"
+            required
+          >
+          <span>♥ TEAM BRIDE</span>
+        </label>
+
+        <label class="choice-option">
+          <input
+            type="radio"
+            name="team"
+            value="Team Groom"
+            required
+          >
+          <span>♥ TEAM GROOM</span>
+        </label>
+
       </div>
 
-      <div style="margin-bottom:20px;">
-        <label for="guestPhone">Phone Number</label>
-        <input id="guestPhone" name="phone" type="tel"
-          placeholder="Enter your phone number" required
-          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
-      </div>
-  <label>You Are With</label>
+    </div>
 
-  <div class="choice-buttons">
+    <!-- FOOD BUTTONS -->
 
-    <label class="choice-option">
-      <input
-        type="radio"
-        id="teamBride"
-        name="team"
-        value="Team Bride"
-        required
-      >
-      <span>♥ TEAM BRIDE</span>
-    </label>
+    <div style="margin-bottom:20px;">
 
-    <label class="choice-option">
-      <input
-        type="radio"
-        id="teamGroom"
-        name="team"
-        value="Team Groom"
-        required
-      >
-      <span>♥ TEAM GROOM</span>
-    </label>
+      <label>Food Preference</label>
 
-  </div>
-</div>
+      <div class="choice-buttons food-buttons">
 
-     <div class="rsvp-field">
-  <label>Food Preference</label>
+        <label class="choice-option">
+          <input
+            type="radio"
+            name="foodPreference"
+            value="Vegetarian"
+            required
+          >
+          <span>VEGETARIAN</span>
+        </label>
 
-  <div class="choice-buttons food-buttons">
+        <label class="choice-option">
+          <input
+            type="radio"
+            name="foodPreference"
+            value="Non-Vegetarian"
+          >
+          <span>NON-VEGETARIAN</span>
+        </label>
 
-    <label class="choice-option">
-      <input
-        type="radio"
-        name="foodPreference"
-        value="Vegetarian"
-        required
-      >
-      <span>VEGETARIAN</span>
-    </label>
+        <label class="choice-option">
+          <input
+            type="radio"
+            name="foodPreference"
+            value="Vegan"
+          >
+          <span>VEGAN 🌱</span>
+        </label>
 
-    <label class="choice-option">
-      <input
-        type="radio"
-        name="foodPreference"
-        value="Non-Vegetarian"
-      >
-      <span>NON-VEGETARIAN</span>
-    </label>
-
-    <label class="choice-option">
-      <input
-        type="radio"
-        name="foodPreference"
-        value="Vegan"
-      >
-      <span>VEGAN 🌱</span>
-    </label>
-
-  </div>
-</div>
-
-      <div style="margin-bottom:25px;">
-        <label for="additionalGuests">Additional Guests</label>
-        <input id="additionalGuests" name="additionalGuests"
-          type="number" min="0" value="0" required
-          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
       </div>
 
-      <button type="submit" class="submit-button" id="rsvpSubmit">
-        Submit Your RSVP
-      </button>
+    </div>
 
-      <p id="rsvpMessage" role="status"
-        style="margin-top:20px;text-align:center;font-size:14px;"></p>
-    </form>
- <!-- THANK YOU SLIDE -->
-<section class="slide thank-you-slide" id="thank-you">
+    <!-- ADDITIONAL GUESTS -->
+
+    <div style="margin-bottom:25px;">
+
+      <label for="additionalGuests">Additional Guests</label>
+
+      <input
+        id="additionalGuests"
+        name="additionalGuests"
+        type="number"
+        min="0"
+        value="0"
+        required
+        style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;"
+      >
+
+    </div>
+
+    <button
+      type="submit"
+      class="submit-button"
+      id="rsvpSubmit"
+    >
+      Submit Your RSVP
+    </button>
+
+    <p
+      id="rsvpMessage"
+      role="status"
+      style="margin-top:20px;text-align:center;font-size:14px;"
+    ></p>
+
+  </form>
+
+</section>
+
+
+<!-- FINAL THANK YOU SLIDE -->
+
+<section class="thank-you-slide" id="thank-you">
 
   <div class="thank-you-content">
 
@@ -783,19 +907,17 @@
       mean the world to us.
     </p>
 
-    <h2>With Love,</h2>
+    <h2>WITH LOVE</h2>
 
-    <h3>Trisha & Sukanth</h3>
+    <h3>Trisha &amp; Sukanth</h3>
 
-    <span class="thank-you-decoration">Forever Begins Here</span>
+    <span class="thank-you-decoration">
+      FOREVER BEGINS HERE
+    </span>
 
   </div>
 
 </section>
-
-</footer>
-
-
   <script>
     // Wedding countdown
     const weddingDate = new Date("2027-02-25T10:00:00+05:30").getTime();
